@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "PaySwift",
+    "slug": "tnxverify-app",
+    "scheme": "tnxverify",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/payswift-icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/payswift-splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/payswift-adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "web": {
+      "favicon": "./assets/payswift-favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-secure-store"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "apiBaseUrl": "http://10.134.66.237:3001",
+  "virtualNumber": {
+    "activeNumbersPath": "/api/service/active_numbers",
+    "buyNumberPath": "/api/service/buy_number",
+    "rentNumberPath": "/api/service/rent_number",
+    "cancelNumberPath": "/api/service/cancel_number"
+  }
+}

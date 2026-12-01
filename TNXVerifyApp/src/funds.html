@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#f0dbff",
+                        "inverse-primary": "#d9b9ff",
+                        "on-primary-fixed": "#280a49",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#9d7ec1",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#fffbff",
+                        "tertiary-container": "#390065",
+                        "outline": "#7b7580",
+                        "secondary-container": "#8b4ef7",
+                        "on-tertiary-fixed": "#2c0051",
+                        "surface-container-low": "#f9f1f8",
+                        "on-error-container": "#93000a",
+                        "background": "#fef7fe",
+                        "on-tertiary-fixed-variant": "#6900b3",
+                        "tertiary": "#1b0035",
+                        "primary-fixed": "#eedbff",
+                        "primary-fixed-dim": "#d9b9ff",
+                        "secondary": "#712edd",
+                        "primary-container": "#0b3b8f",
+                        "surface-variant": "#e7e0e7",
+                        "inverse-surface": "#322f34",
+                        "surface-dim": "#dfd8de",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary": "#190037",
+                        "surface-container-high": "#ede6ec",
+                        "secondary-fixed-dim": "#d3bbff",
+                        "surface-container": "#f3ecf2",
+                        "secondary-fixed": "#ebddff",
+                        "inverse-on-surface": "#f6eff5",
+                        "on-surface": "#1d1b1f",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#250059",
+                        "surface-container-highest": "#e7e0e7",
+                        "tertiary-fixed-dim": "#ddb7ff",
+                        "on-background": "#1d1b1f",
+                        "surface-tint": "#6e5191",
+                        "surface-bright": "#fef7fe",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#b365ff",
+                        "on-surface-variant": "#4a454f",
+                        "on-primary-fixed-variant": "#553977",
+                        "surface": "#fef7fe",
+                        "on-secondary-fixed-variant": "#5b00c5",
+                        "outline-variant": "#ccc4d0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "margin-desktop": "40px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #eef6ff; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(11, 59, 143, 0.12);
+            box-shadow: 0 35px 90px rgba(11, 59, 143, 0.08);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-chip {
+            background-color: #0b3b8f;
+            color: white;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-gutter py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">Add Money</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="User Profile" data-alt="A professional headshot of a young adult with a friendly expression, set against a soft-focus studio background. The lighting is warm and cinematic, reflecting a high-end, modern digital banking experience. The image is clean and bright, matching the light-mode interface with subtle purple undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmPKM-JcoleexSPwAJX8rMvtEcktRkuu1UngEWJx-X3ipMfepEX3l-WtdrSoC2n38VNvsxGnlK_mzVvKX7pp_U3ql1OlAgdEsolCx6ZZDWCsT7mEER5FYTv_b6Utnpo7vN0qvSD-xYHKUoY1aeW1YJ_3pW-rgRe9kJyANcBHa01gOOkd1niVLTd8Ko-8b2kNjTsXhuWivJS4wnR8LQ4dwv3cATwc0COlAJYXnVRefOil8iCFM-SOJytdTsct0hQc2UogzjkfLHhiw"/>
+</div>
+</div>
+</header>
+<main class="pt-24 px-gutter max-w-2xl mx-auto space-y-8">
+<!-- Balance Display -->
+<section class="glass-card rounded-xl p-8 text-center relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-secondary/10 rounded-full blur-3xl"></div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-2">Current Balance</p>
+<h2 class="font-display-lg text-display-lg text-primary">₦42,500.00</h2>
+</section>
+<!-- Amount Input -->
+<section class="space-y-4">
+<label class="font-label-md text-label-md text-on-surface-variant ml-1">Enter Amount</label>
+<div class="relative">
+<span class="absolute left-6 top-1/2 -translate-y-1/2 text-primary font-headline-lg text-headline-lg">₦</span>
+<input class="w-full pl-12 pr-6 py-6 bg-surface-container-lowest border border-outline-variant rounded-xl text-headline-lg font-headline-lg focus:ring-2 focus:ring-secondary focus:border-secondary outline-none transition-all" type="text" value="1,000"/>
+</div>
+<div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+<button class="px-6 py-3 rounded-full border border-outline-variant bg-surface-container-lowest font-label-md text-label-md hover:border-secondary transition-all active-chip" onclick="selectAmount(this, '1,000')">
+                    ₦1,000
+                </button>
+<button class="px-6 py-3 rounded-full border border-outline-variant bg-surface-container-lowest font-label-md text-label-md hover:border-secondary transition-all" onclick="selectAmount(this, '5,000')">
+                    ₦5,000
+                </button>
+<button class="px-6 py-3 rounded-full border border-outline-variant bg-surface-container-lowest font-label-md text-label-md hover:border-secondary transition-all" onclick="selectAmount(this, '10,000')">
+                    ₦10,000
+                </button>
+<button class="px-6 py-3 rounded-full border border-outline-variant bg-surface-container-lowest font-label-md text-label-md hover:border-secondary transition-all" onclick="selectAmount(this, '25,000')">
+                    ₦25,000
+                </button>
+</div>
+</section>
+<!-- Payment Methods -->
+<section class="space-y-4">
+<h3 class="font-headline-md text-headline-md text-primary px-1">Payment Method</h3>
+<!-- Bank Transfer Glass Card -->
+<div class="glass-card rounded-xl overflow-hidden">
+<button class="w-full flex items-center justify-between p-6 hover:bg-primary/5 transition-colors" onclick="toggleAccordion('bank-details')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed">account_balance</span>
+</div>
+<div class="text-left">
+<p class="font-body-lg text-body-lg font-bold text-primary">Bank Transfer</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Instant confirmation</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform" id="bank-arrow">expand_more</span>
+</button>
+<div class="hidden px-6 pb-6 space-y-4 animate-in fade-in slide-in-from-top-2 duration-300" id="bank-details">
+<div class="p-4 bg-surface-container rounded-lg border border-outline-variant/50 space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-label-md font-label-md text-on-surface-variant">Bank Name</span>
+<span class="text-body-md font-body-md text-primary font-bold">Swift Global Bank</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-label-md font-label-md text-on-surface-variant">Account Number</span>
+<div class="flex items-center gap-2">
+<span class="text-body-md font-body-md text-primary font-bold">8829 1002 4491</span>
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card Payment Glass Card -->
+<div class="glass-card rounded-xl">
+<button class="w-full flex items-center justify-between p-6 hover:bg-primary/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed">credit_card</span>
+</div>
+<div class="text-left">
+<p class="font-body-lg text-body-lg font-bold text-primary">Credit / Debit Card</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Visa, Mastercard, Amex</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+</div>
+<!-- USSD Glass Card -->
+<div class="glass-card rounded-xl">
+<button class="w-full flex items-center justify-between p-6 hover:bg-primary/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed">dialpad</span>
+</div>
+<div class="text-left">
+<p class="font-body-lg text-body-lg font-bold text-primary">USSD Code</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Dial *556*# from your phone</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- CTA Button -->
+<div class="pt-4 pb-12">
+<button class="w-full bg-primary-container text-on-primary py-5 rounded-xl font-body-lg text-body-lg font-bold shadow-xl shadow-primary/20 active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
+                Proceed to Pay
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest rounded-t-xl shadow-[0_-4px_20px_0_rgba(72,0,178,0.04)] px-gutter py-3">
+<div class="max-w-7xl mx-auto flex justify-around items-center">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-6 py-2 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-fixed text-on-primary-fixed rounded-full px-6 py-2 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm mt-1">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-6 py-2 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-sm text-label-sm mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-6 py-2 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</div>
+</nav>
+<script>
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const arrow = document.getElementById('bank-arrow');
+            content.classList.toggle('hidden');
+            if (!content.classList.contains('hidden')) {
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function selectAmount(btn, val) {
+            // Remove active classes from all chips
+            const chips = btn.parentElement.querySelectorAll('button');
+            chips.forEach(chip => {
+                chip.classList.remove('active-chip');
+            });
+            // Add active class to clicked
+            btn.classList.add('active-chip');
+            // Update input
+            document.querySelector('input').value = val;
+        }
+
+        // Micro-interaction for buttons
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => el.style.transform = 'scale(0.97)');
+            el.addEventListener('mouseup', () => el.style.transform = '');
+            el.addEventListener('mouseleave', () => el.style.transform = '');
+        });
+    </script>
+</body></html>

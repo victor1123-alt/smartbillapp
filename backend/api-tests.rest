@@ -1,0 +1,346 @@
+@baseUrl = http://localhost:3001
+@token = 
+
+# ------------------------------
+# Auth / User
+# ------------------------------
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+### Register
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+### Verify OTP
+POST {{baseUrl}}/api/auth/verify_otp
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "otp": "123456"
+}
+
+### Me (authenticated)
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+
+### Resend OTP
+POST {{baseUrl}}/api/auth/resend_otp
+Content-Type: application/json
+
+{
+  "email": "user@example.com"
+}
+
+### Update Profile
+POST {{baseUrl}}/api/auth/update_profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Test User Updated"
+}
+
+### Logout
+POST {{baseUrl}}/api/auth/logout
+Authorization: Bearer {{token}}
+
+
+### Forgot Password
+POST {{baseUrl}}/api/auth/forgot_password
+Content-Type: application/json
+
+{
+  "email": "user@example.com"
+}
+
+### Reset Password
+POST {{baseUrl}}/api/auth/reset_password
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "newpassword123"
+}
+
+### Session (wallet balance)
+POST {{baseUrl}}/api/auth/session
+Authorization: Bearer {{token}}
+
+
+### Verify Email Code
+POST {{baseUrl}}/api/auth/verify_email_code
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "email_code": "123456"
+}
+
+### Verification
+POST {{baseUrl}}/api/auth/verification
+Content-Type: application/json
+
+{
+  "token": "YOUR_LOGIN_TOKEN_HERE",
+  "otp": "123456"
+}
+
+### Update Phone Number
+POST {{baseUrl}}/api/auth/update_phone_number
+Content-Type: application/json
+
+{
+  "phone_number": "08012345678",
+  "token": "YOUR_LOGIN_TOKEN_HERE"
+}
+
+### Generate API Key
+POST {{baseUrl}}/api/auth/generateApi
+Content-Type: application/json
+
+{
+  "token": "YOUR_LOGIN_TOKEN_HERE"
+}
+
+### Change Password
+POST {{baseUrl}}/api/auth/change_password
+Content-Type: application/json
+
+{
+  "token": "YOUR_LOGIN_TOKEN_HERE",
+  "old_password": "password123",
+  "new_password": "newpassword123"
+}
+
+### Register New (captcha)
+POST {{baseUrl}}/api/auth/register-new
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "user2@example.com",
+  "password": "password123",
+  "phone_number": "08012345678",
+  "refer_id": "",
+  "g-recaptcha-response": "RECAPTCHA_TOKEN"
+}
+
+# ------------------------------
+# Subs
+# ------------------------------
+
+### Get Balance
+GET {{baseUrl}}/api/subs/get_balance
+
+### Get TV Variations
+GET {{baseUrl}}/api/subs/get_tv_variations
+
+### Get Data Variations
+GET {{baseUrl}}/api/subs/get_data_variations
+
+### Data Purchase
+POST {{baseUrl}}/api/subs/data_purchase
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "service_id": "1",
+  "amount": "1000"
+}
+
+### Buy Airtime
+POST {{baseUrl}}/api/subs/buy_airtime
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "number": "08012345678",
+  "amount": "1000"
+}
+
+# ------------------------------
+# Service
+# ------------------------------
+
+### Get Service
+GET {{baseUrl}}/api/service/getService?server=1
+Authorization: Bearer {{token}}
+
+### Active Numbers
+GET {{baseUrl}}/api/service/active_numbers
+Authorization: Bearer {{token}}
+
+### Buy Number
+POST {{baseUrl}}/api/service/buy_number
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "country": "USA",
+  "service": "test-service"
+}
+
+### Cancel Number
+POST {{baseUrl}}/api/service/cancel_number
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "number_id": "123abc"
+}
+
+### Transactions
+GET {{baseUrl}}/api/service/transactions
+Authorization: Bearer {{token}}
+
+### Tools
+GET {{baseUrl}}/api/service/tools
+Authorization: Bearer {{token}}
+
+### Legacy Buy Number
+GET {{baseUrl}}/api/service/buynumber?server=1&service=1
+Authorization: Bearer {{token}}
+
+### Get Service Int
+GET {{baseUrl}}/api/service/getServiceInt?server=1
+Authorization: Bearer {{token}}
+
+### Get Service Int Price
+GET {{baseUrl}}/api/service/getServiceIntPrice?server=1&service=1
+Authorization: Bearer {{token}}
+
+### Get Number Count
+GET {{baseUrl}}/api/service/getNumberCount?server=1&service=1
+Authorization: Bearer {{token}}
+
+### Get Numbers History
+GET {{baseUrl}}/api/service/getNumbers_history
+Authorization: Bearer {{token}}
+
+### Get Message
+GET {{baseUrl}}/api/service/getMessage?order_id=ORDER123
+Authorization: Bearer {{token}}
+
+# ------------------------------
+# Recharge
+# ------------------------------
+
+### Promocode
+POST {{baseUrl}}/api/recharge/promocode
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "code": "PROMO123"
+}
+
+### Refer Redeem
+POST {{baseUrl}}/api/recharge/refer_redeem
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": "100"
+}
+
+### UPI
+POST {{baseUrl}}/api/recharge/upi
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "txn_id": "TXN123456"
+}
+
+### Manual Receipt Upload
+POST {{baseUrl}}/api/recharge/manual
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="ref"
+
+REF123
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="amount"
+
+1000
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="receipt"; filename="receipt.jpg"
+Content-Type: image/jpeg
+
+< ./receipt.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### Recharge
+POST {{baseUrl}}/api/recharge
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": "1000",
+  "payment_method": "manual"
+}
+
+### Paytm
+POST {{baseUrl}}/api/recharge/paytm
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "dummy": "value"
+}
+
+# ------------------------------
+# Payments
+# ------------------------------
+
+### Paystack Initiate
+POST {{baseUrl}}/api/payments/paystack/initiate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": "1000",
+  "email": "user@example.com"
+}
+
+### Paystack Callback
+GET {{baseUrl}}/api/payments/paystack/callback?reference=REF123
+
+### Flutterwave Initialize
+POST {{baseUrl}}/api/payments/flutterwave/initialize
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": "1000",
+  "email": "user@example.com"
+}
+
+### Flutterwave Callback
+GET {{baseUrl}}/api/payments/flutterwave/callback?status=success&transaction_id=TXN123
+
+### Paymentpoint Bank Account
+POST {{baseUrl}}/api/payments/paymentpoint/generate_bank_account
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": "1000"
+}
