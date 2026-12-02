@@ -59,7 +59,8 @@ router.post('/login', async (req, res) => {
     const otp = generateOTP();
 
     const [existing] = await db.pool.execute('SELECT * FROM login_token WHERE user_id=?', [user.id]);
-    if (existing.length === 0) {
+    const previousLoginToken = existing[0] || null;
+    if (!previousLoginToken) {
       await db.pool.execute('INSERT INTO login_token(user_id, token, create_date, device, browser, ip, otp, status) VALUES (?,?,?,?,?,?,?,?)', [user.id, token, utcDate, deviceString, browserData, userIp, otp, 1]);
     } else {
       await db.pool.execute('UPDATE login_token SET token=?, otp=?, status=?, create_date=?, device=?, browser=?, ip=? WHERE user_id=?', [token, otp, 1, utcDate, deviceString, browserData, userIp, user.id]);
@@ -69,7 +70,15 @@ router.post('/login', async (req, res) => {
       const msg = `<!DOCTYPE html><html><body><h2>Email Verification</h2><p>Your verification code is <strong>${otp}</strong></p></body></html>`;
       const sent = await sendMail(user.email, 'Verify Your Email', msg);
       if (!sent) {
-        return res.status(500).json({ status: '2', msg: 'There was an error sending verification email code' });
+        if (previousLoginToken) {
+          await db.pool.execute(
+            'UPDATE login_token SET token=?, otp=?, status=?, create_date=?, device=?, browser=?, ip=? WHERE id=?',
+            [previousLoginToken.token, previousLoginToken.otp, previousLoginToken.status, previousLoginToken.create_date, previousLoginToken.device, previousLoginToken.browser, previousLoginToken.ip, previousLoginToken.id]
+          );
+        } else {
+          await db.pool.execute('DELETE FROM login_token WHERE user_id=? AND token=?', [user.id, token]);
+        }
+        return res.status(502).json({ success: false, message: 'Your account is not verified, and the email service could not send a code. Please try again after email delivery is configured.' });
       }
     }
 

@@ -61,7 +61,8 @@ const LoginScreen: React.FC = () => {
       }
     } catch (error) {
       console.error('Login error:', error);
-      Alert.alert('Error', 'Network error. Please try again.');
+      const message = error instanceof Error ? error.message : 'Please try again later.';
+      Alert.alert('Could not sign in', message);
     } finally {
       setLoading(false);
     }
