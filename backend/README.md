@@ -41,3 +41,9 @@ Paystack wallet funding:
 - Set the Paystack webhook URL to `https://YOUR_API_HOST/api/recharge/paystack/webhook` so bank transfer deposits are credited to the correct wallet.
 - A phone number is collected at signup and can be updated in the app profile; Paystack requires it when assigning a dedicated account.
 - If your Paystack account sends the newer `Paystack-Signature` header, set `PAYSTACK_WEBHOOK_SECRET` in `backend/.env`; the legacy `X-Paystack-Signature` is verified with the Paystack API secret key.
+
+Verification email delivery:
+
+- On Railway Free, Trial, and Hobby plans, outbound SMTP is disabled. Use a transactional email provider's HTTPS API, such as Resend, by setting `RESEND_API_KEY` and `MAIL_FROM` in the Railway service variables. The backend uses Resend when `RESEND_API_KEY` is present; otherwise it uses SMTP.
+- For real users, `MAIL_FROM` must use a sender domain verified with the email provider. Keep provider API keys in Railway variables and never put them in the app.
+- If using SMTP on a plan that supports it, configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, and `MAIL_FROM`.

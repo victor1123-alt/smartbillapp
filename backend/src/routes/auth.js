@@ -394,7 +394,14 @@ router.post('/resend_otp', async (req, res) => {
     const otp = generateOTP();
     await db.pool.execute('UPDATE login_token SET otp=?, status=3 WHERE id=?', [otp, loginToken.id]);
     const msg = `<!DOCTYPE html><html><body><h2>Email Verification</h2><p>Your verification code is <strong>${otp}</strong></p></body></html>`;
-    await sendMail(user.email, 'Verify Your Email', msg);
+    const emailSent = await sendMail(user.email, 'Verify Your Email', msg);
+    if (!emailSent) {
+      await db.pool.execute('UPDATE login_token SET otp=?, status=? WHERE id=?', [loginToken.otp, loginToken.status, loginToken.id]);
+      return res.status(502).json({
+        success: false,
+        message: 'The verification email could not be sent. Please try again later.',
+      });
+    }
     return res.json({ success: true, message: 'OTP resent successfully' });
   } catch (error) {
     console.error(error);

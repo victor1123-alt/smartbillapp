@@ -74,7 +74,8 @@ const OTPScreen: React.FC = () => {
       Alert.alert('Success', 'OTP sent to your email');
     } catch (error) {
       console.error('Resend OTP error:', error);
-      Alert.alert('Error', 'Failed to resend OTP. Please try again.');
+      const message = error instanceof Error ? error.message : 'Please try again later.';
+      Alert.alert('Could not send code', message);
     } finally {
       setResendLoading(false);
     }

@@ -3,7 +3,7 @@ import Constants from 'expo-constants';
 import { clearAuthSession, getAuthToken } from '../utils/session';
 
 // Base URL for the Node backend
-const DEFAULT_BASE_URL = 'http://10.51.201.237:3001'; // Keep this in sync with the local backend host
+const DEFAULT_BASE_URL = 'https://smartbillapp-production.up.railway.app';
 const WELL_KNOWN_CONFIG_PATH = '/.well-known/tnxverify-config.json';
 
 type RuntimeConfig = {

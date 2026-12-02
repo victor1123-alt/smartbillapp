@@ -68,7 +68,8 @@ const RegisterScreen: React.FC = () => {
       }
     } catch (error) {
       console.error('Registration error:', error);
-      Alert.alert('Error', 'Network error. Please try again.');
+      const message = error instanceof Error ? error.message : 'Please try again.';
+      Alert.alert('Registration issue', message);
     } finally {
       setLoading(false);
     }
